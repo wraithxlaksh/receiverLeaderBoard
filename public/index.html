@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BGMI Tournament Leaderboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
+ <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ORANGE THEME VARIABLES */
+:root {
+  --orange-main: #ff8c00;
+  --orange-glow: #ffae42;
+  --orange-dark: #cc6a00;
+  --orange-soft: rgba(255, 140, 0, 0.05);
+  --orange-soft-2: rgba(255, 140, 0, 0.08);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0b0501 0%, #080302 100%);
+  color: #ffe8d1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.uppercontainer {
+  width: 100%;
+  min-height: 120px;
+  display: flex;
+  flex-direction: row;
+  border-radius: 80px;
+  justify-content: center;
+  gap: 2rem;
+  padding: 0 10px;
+  align-items: center;
+}
+
+#X {
+  color: white;
+}
+
+.campusTour {
+  height: 120px;
+  scale: 1.5;
+  filter: drop-shadow(8px 0 6px var(--orange-main));
+  transition: filter 0.3s ease;
+}
+
+.BGMI {
+  color: var(--orange-main);
+  font-family: "Oxanium";
+  margin-top: 1rem;
+}
+
+.krafton {
+  height: 100px;
+  border-radius: 0px 80px 80px 0px;
+  scale: 1.2;
+}
+
+.kraftondiv {
+  height: 100px;
+  overflow: hidden;
+  border-radius: 0px 80px 80px 0px;
+}
+
+.resurgence {
+  height: 120px;
+  scale: 1.3;
+  filter: drop-shadow(-8px 0 6px var(--orange-main));
+  transition: filter 0.3s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 0rem;
+  background: linear-gradient(45deg, #ffffff, var(--orange-glow));
+  filter: drop-shadow(0px 0 6px var(--orange-main));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #ffcc9a;
+  margin-bottom: 0rem;
+  font-size: 1.2rem;
+}
+
+.status {
+  text-align: center;
+  padding: 10px;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.4s ease;
+}
+
+.status.connected {
+  background: rgba(25, 10, 2, 0.9);
+  color: #ffffff;
+  border: 1px solid var(--orange-main);
+  box-shadow: 0 0 18px var(--orange-glow);
+}
+
+.status.disconnected {
+  background: rgba(255, 80, 0, 0.15);
+  color: #ff7a3d;
+  border: 1px solid #ff7a3d;
+}
+
+table {
+  margin-top: 1.5rem;
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(30, 15, 5, 0.85);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 35px rgba(255, 140, 0, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+thead {
+  background: linear-gradient(135deg, var(--orange-dark), var(--orange-main));
+}
+
+th, td {
+  padding: 20px;
+  font-size: 1rem;
+  border-bottom: 1px solid rgba(255, 140, 0, 0.35);
+  text-align: center;
+  transition: all 0.4s ease;
+  color: #ffe0bf;
+}
+
+tbody tr {
+  transition: transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+
+tbody tr:hover {
+  background: var(--orange-soft);
+  transform: scale(1.02);
+}
+
+.eliminated {
+  background-color: rgba(255, 80, 0, 0.2);
+}
+
+.rank-up {
+  animation: rankUp 1s ease forwards;
+}
+
+.rank-down {
+  animation: rankDown 1s ease forwards;
+}
+
+@keyframes rankUp {
+  0% {
+    transform: translateY(20px);
+    background: var(--orange-soft);
+  }
+  100% {
+    transform: translateY(0);
+    background: transparent;
+  }
+}
+
+@keyframes rankDown {
+  0% {
+    transform: translateY(-20px);
+    background: rgba(255, 90, 0, 0.25);
+  }
+  100% {
+    transform: translateY(0);
+    background: transparent;
+  }
+}
+
+.rank-1 {
+  background: linear-gradient(135deg, rgba(255, 170, 66, 0.25), var(--orange-soft-2));
+}
+
+.rank-2 {
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.22), var(--orange-soft-2));
+}
+
+.rank-3 {
+  background: linear-gradient(135deg, rgba(255, 110, 0, 0.18), var(--orange-soft-2));
+}
+
+.team-name {
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 0 10px var(--orange-glow);
+}
+
+.points {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--orange-main);
+  text-shadow: 0 0 14px var(--orange-glow);
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  th, td { padding: 12px 8px; font-size: 0.9rem; }
+  .points { font-size: 1.1rem; }
+}
+</style>
+
+</head>
+<body>
+  <div class="uppercontainer">
+    <img src="https://www.resurgence.site/resurgence_logo_white.png" alt="" class="resurgence">
+    <h1 id="X">X</h1>
+    <img src="./[CITYPNG.COM]Free Fire New Logo Battle In Style HD PNG - 3000x3000 (1).png" alt="" class="campusTour">
+  </div>
+  <div class="container">
+    <table id="leaderboard">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Team</th>
+          <th>Kills</th>
+          <th>Position Points</th>
+          <th>Total Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5">Waiting for data...</td></tr>
+      </tbody>
+    </table>
+     <div id="status" class="status disconnected">⚡ Connecting...</div>
+  </div>
+
+  <script>
+    const ws = new WebSocket('ws://localhost:8080');
+    const statusEl = document.getElementById('status');
+    const tbody = document.querySelector('#leaderboard tbody');
+    let previousRanks = {};
+
+    ws.onopen = () => {
+      statusEl.textContent = '🟢 Live';
+      statusEl.className = 'status connected';
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (data.type === 'update' || data.type === 'init') {
+          updateLeaderboard(data.payload);
+        }
+      } catch (error) {
+        console.error('Error parsing message:', error);
+      }
+    };
+
+    ws.onclose = () => {
+      statusEl.textContent = '🔴 Disconnected';
+      statusEl.className = 'status disconnected';
+    };
+
+    function updateLeaderboard(teams) {
+      // Sort teams by total points desc
+      const sorted = [...teams].sort((a, b) => b.total_points - a.total_points || b.kills - a.kills || b.pos_points - a.pos_points);
+
+      tbody.innerHTML = sorted.map((team, index) => {
+        const rank = index + 1;
+        const rankClass = rank <= 3 ? `rank-${rank}` : '';
+        let eliminatedClass='';
+        if (team.eliminated == true){eliminatedClass='eliminated'}
+        else{eliminatedClass=""}
+        // Determine if rank changed
+        const prevRank = previousRanks[team.team];
+        let changeClass = '';
+        if (prevRank && prevRank > rank) changeClass = 'rank-up';
+        else if (prevRank && prevRank < rank) changeClass = 'rank-down';
+        previousRanks[team.team] = rank;
+
+        return `
+          <tr class="${rankClass} ${changeClass} ${eliminatedClass}">
+            <td><strong>#${rank}</strong></td>
+            <td class="team-name">${team.team}</td>
+            <td>${team.kills}</td>
+            <td>${team.pos_points}</td>
+            <td class="points">${team.total_points}</td>
+            
+          </tr>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
